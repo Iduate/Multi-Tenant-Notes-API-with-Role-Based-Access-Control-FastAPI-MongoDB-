@@ -23,8 +23,8 @@ A clean, tenant-aware Notes API with role-based access control.
 1. Install dependencies
 
 ```powershell
-# from repo root
-"C:/Users/DAVID IDUATE/Desktop/BLUETECH SOLUTIONS/.venv/Scripts/python.exe" -m pip install -r requirements.txt
+# from repo root (Windows PowerShell)
+& .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
 2. Run MongoDB
@@ -35,7 +35,7 @@ A clean, tenant-aware Notes API with role-based access control.
 
 ```powershell
 # Windows PowerShell
-"C:/Users/DAVID IDUATE/Desktop/BLUETECH SOLUTIONS/.venv/Scripts/python.exe" -m uvicorn app.main:app --reload --port 8000
+& .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
 ```
 
 4. Try it
@@ -61,7 +61,7 @@ Invoke-RestMethod -Method Get -Uri http://localhost:8000/notes/ -Headers @{"X-Or
 - Unit tests for permission dependencies (no DB required):
 
 ```powershell
-"C:/Users/DAVID IDUATE/Desktop/BLUETECH SOLUTIONS/.venv/Scripts/python.exe" -m pytest -q
+& .\.venv\Scripts\python.exe -m pytest -q
 ```
 
 ## Docker (optional)
@@ -134,7 +134,7 @@ docker compose up -d mongo
 Tip: You can also point the API at a remote MongoDB by setting environment variables before launching:
 
 ```powershell
-$env:MONGODB_URI = "mongodb://localhost:27017"; $env:MONGODB_DB = "notes_api"; uvicorn app.main:app --reload --port 8000
+$env:MONGODB_URI = "mongodb://localhost:27017"; $env:MONGODB_DB = "notes_api"; & .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
 ```
 
 The app now waits and retries index creation until MongoDB is reachable, so the startup logs may show brief retry warnings until the database is ready.
